@@ -1,3 +1,9 @@
 import { Routes } from '@angular/router';
+import { Counter } from './counter/counter';
+import { Todo } from './todo/todo';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  { path: '', redirectTo: 'counter', pathMatch: 'full' },
+  { path: 'counter', component: Counter },
+  { path: 'todo', component: Todo },
+];

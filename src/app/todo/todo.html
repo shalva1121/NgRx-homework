@@ -1,0 +1,27 @@
+<section class="card">
+  <h2>Todo List</h2>
+
+  <div class="add-row">
+    <input
+      type="text"
+      placeholder="New todo..."
+      [(ngModel)]="newTitle"
+      (keyup.enter)="add()"
+    />
+    <button type="button" class="add" (click)="add()">Add</button>
+  </div>
+
+  <ng-container *ngIf="todos$ | async as todos">
+    <p class="empty" *ngIf="todos.length === 0">No todos yet. Add your first one!</p>
+
+    <ul *ngIf="todos.length > 0">
+      <li *ngFor="let todo of todos; trackBy: trackById" [class.done]="todo.completed">
+        <label>
+          <input type="checkbox" [checked]="todo.completed" (change)="toggle(todo.id)" />
+          <span>{{ todo.title }}</span>
+        </label>
+        <button type="button" class="delete" (click)="remove(todo.id)">Delete</button>
+      </li>
+    </ul>
+  </ng-container>
+</section>
