@@ -31,5 +31,4 @@ export const todoFeature = createFeature({
   ),
 });
 
-// Auto-generated selector for `todos`
 export const { selectTodos } = todoFeature;

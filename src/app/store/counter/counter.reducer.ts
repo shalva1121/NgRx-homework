@@ -19,5 +19,4 @@ export const counterFeature = createFeature({
   ),
 });
 
-// Auto-generated selector for `value` is exposed as `selectValue`
 export const { selectValue: selectCounterValue } = counterFeature;
